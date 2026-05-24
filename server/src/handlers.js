@@ -13,3 +13,15 @@ export const createTodo = (todoModel) => (req, res) => {
 
   res.status(201).json(newTodo);
 };
+
+export const getTodos = (todoModel) => (req, res) => {
+  const todos = todoModel.getAll();
+  res.json(todos);
+};
+
+export const getTodoById = (todoModel) => (req, res) => {
+  const id = Number(req.params.id);
+  const todo = todoModel.getById(id);
+  if (!todo) return res.status(404).json({ error: "Todo no encontrado" });
+  res.json(todo);
+};
