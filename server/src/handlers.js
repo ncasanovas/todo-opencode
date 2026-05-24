@@ -25,3 +25,18 @@ export const getTodoById = (todoModel) => (req, res) => {
   if (!todo) return res.status(404).json({ error: "Todo no encontrado" });
   res.json(todo);
 };
+
+export const deleteTodo = (todoModel) => (req, res) => {
+  const id = Number(req.params.id);
+  const removed = todoModel.remove(id);
+  if (!removed) return res.status(404).json({ error: "Todo no encontrado" });
+  res.json(removed);
+};
+
+export const updateTodo = (todoModel) => (req, res) => {
+  const id = Number(req.params.id);
+  const { title, description, completed } = req.body;
+  const updated = todoModel.update(id, { title, description, completed });
+  if (!updated) return res.status(404).json({ error: "Todo no encontrado" });
+  res.json(updated);
+};

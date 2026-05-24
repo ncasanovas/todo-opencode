@@ -19,3 +19,19 @@ export const getById = (id) => {
 export const getAll = () => {
   return [...todos];
 };
+
+export const update = (id, { title, description, completed }) => {
+  const todo = todos.find((t) => t.id === id);
+  if (!todo) return null;
+  if (title !== undefined) todo.title = title;
+  if (description !== undefined) todo.description = description;
+  if (completed !== undefined) todo.completed = completed;
+  return todo;
+};
+
+export const remove = (id) => {
+  const index = todos.findIndex((t) => t.id === id);
+  if (index === -1) return null;
+  const [removed] = todos.splice(index, 1);
+  return removed;
+};
