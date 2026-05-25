@@ -60,7 +60,8 @@ function App() {
       .then((res) => res.json())
       .then((updated) => {
         setTodos((prev) => prev.map((t) => (t.id === id ? updated : t)));
-        setSelectedTodo(updated);
+        setSelectedId(null);
+        setSelectedTodo(null);
       });
   };
 

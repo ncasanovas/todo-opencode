@@ -29,7 +29,15 @@ export default function TodoList({ todos, selectedId, selectedTodo, onSelect, on
           className={todo.id === selectedId ? "selected" : ""}
         >
           <div className="todo-item-main" onClick={() => openDetail(todo)}>
-            <span>{todo.title}</span>
+            <span className="todo-title-row">
+              <span className={`todo-icon ${todo.completed ? "completed" : "pending"}`}>
+                {todo.completed ? "✓" : "○"}
+              </span>
+              <span className="todo-title">{todo.title}</span>
+            </span>
+            {todo.description && (
+              <span className="todo-desc-preview">{todo.description}</span>
+            )}
           </div>
           <button onClick={() => onDelete(todo.id)}>Eliminar</button>
           {todo.id === selectedId && selectedTodo && (
