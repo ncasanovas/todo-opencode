@@ -1,5 +1,5 @@
 {
-  "name": "pruebas-opencode-2",
+  "name": "todo-opencode",
   "private": true,
   "scripts": {
     "dev:client": "npm run dev --prefix client",
