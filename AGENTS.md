@@ -15,19 +15,20 @@ npm run build        # Client only (vite build), server has no build step
 ## Architecture & Patterns
 
 - **Monorepo**: `client/` (React+Vite) and `server/` (Express) with shared root package.json
-- **RESTful API**: CRUD endpoints (`GET/POST /api/todos`, `GET/PUT/DELETE /api/todos/:id`)
+- **RESTful API**: CRUD endpoints (`GET/POST /api/todos`, `GET/PUT/DELETE /api/todos/:id`) + search (`GET /api/todos/search?q=`)
 - **React Architecture**: 
   - Functional components with hooks (`useState`, `useEffect`)
-  - Component composition (`App` → `TodoList`/`TodoForm`)
+  - Component composition (`App` → `TodoForm`/`TodoSearch`/`TodoList`)
   - Controlled components for form inputs
-  - Conditional rendering for detail panel
+  - Conditional rendering for detail panel (title, description, completed editing)
   - Callback props pattern for parent-child communication
 - **Client-Server Separation**: 
   - Vite dev server proxies `/api` → `http://localhost:3001` to avoid CORS
   - JSON over HTTP for data transfer
 - **State Management**: 
   - Local component state (React hooks)
-  - Lifting state up (todo list state in `App.jsx`)
+  - Lifting state up (todo list state + search query in `App.jsx`)
+  - Server-driven search (`searchQuery` change triggers `GET /api/todos/search?q=`)
   - In-memory storage on server (array-based model)
 - **Modular Backend**: 
   - Separation of concerns: routes → handlers → model
@@ -48,7 +49,7 @@ npm run build        # Client only (vite build), server has no build step
 - API handlers: `server/src/handlers.js`
 - Data model: `server/src/models/todo.model.js`
 - Vite proxy config: `client/vite.config.js`
-- React components: `client/src/components/TodoList.jsx`, `client/src/components/TodoForm.jsx`
+- React components: `client/src/components/TodoList.jsx`, `client/src/components/TodoForm.jsx`, `client/src/components/TodoSearch.jsx`
 
 ## Gotchas
 

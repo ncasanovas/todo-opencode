@@ -26,6 +26,15 @@ export const getTodoById = (todoModel) => (req, res) => {
   res.json(todo);
 };
 
+export const searchTodos = (todoModel) => (req, res) => {
+  const { q } = req.query;
+  if (!q || q.trim() === "") {
+    return res.json(todoModel.getAll());
+  }
+  const results = todoModel.search(q.trim());
+  res.json(results);
+};
+
 export const deleteTodo = (todoModel) => (req, res) => {
   const id = Number(req.params.id);
   const removed = todoModel.remove(id);

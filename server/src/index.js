@@ -1,6 +1,6 @@
 import express from "express";
 import cors from "cors";
-import { createTodo, getTodos, getTodoById, deleteTodo, updateTodo } from "./handlers.js";
+import { createTodo, getTodos, getTodoById, searchTodos, deleteTodo, updateTodo } from "./handlers.js";
 import * as todoModel from "./models/todo.model.js";
 
 const app = express();
@@ -15,6 +15,7 @@ app.get("/api/health", (_req, res) => {
 
 app.post("/api/todos", createTodo(todoModel));
 app.get("/api/todos", getTodos(todoModel));
+app.get("/api/todos/search", searchTodos(todoModel));
 app.get("/api/todos/:id", getTodoById(todoModel));
 app.delete("/api/todos/:id", deleteTodo(todoModel));
 app.put("/api/todos/:id", updateTodo(todoModel));

@@ -1,10 +1,12 @@
 import { useState } from "react";
 
 export default function TodoList({ todos, selectedId, selectedTodo, onSelect, onDelete, onUpdate }) {
+  const [editTitle, setEditTitle] = useState("");
   const [editDesc, setEditDesc] = useState("");
   const [editCompleted, setEditCompleted] = useState(false);
 
   const openDetail = (todo) => {
+    setEditTitle(todo.title);
     setEditDesc(todo.description || "");
     setEditCompleted(todo.completed);
     onSelect(todo.id);
@@ -12,6 +14,7 @@ export default function TodoList({ todos, selectedId, selectedTodo, onSelect, on
 
   const handleSave = () => {
     onUpdate(selectedId, {
+      title: editTitle,
       description: editDesc,
       completed: editCompleted,
     });
@@ -42,6 +45,15 @@ export default function TodoList({ todos, selectedId, selectedTodo, onSelect, on
           <button onClick={() => onDelete(todo.id)}>Eliminar</button>
           {todo.id === selectedId && selectedTodo && (
             <div className="todo-detail">
+              <label>
+                <strong>Título</strong>
+                <input
+                  type="text"
+                  className="detail-title-input"
+                  value={editTitle}
+                  onChange={(e) => setEditTitle(e.target.value)}
+                />
+              </label>
               <label>
                 <strong>Descripción</strong>
                 <textarea

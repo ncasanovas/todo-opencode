@@ -29,6 +29,15 @@ export const update = (id, { title, description, completed }) => {
   return todo;
 };
 
+export const search = (query) => {
+  const q = query.toLowerCase();
+  return todos.filter(
+    (t) =>
+      t.title.toLowerCase().includes(q) ||
+      t.description.toLowerCase().includes(q)
+  );
+};
+
 export const remove = (id) => {
   const index = todos.findIndex((t) => t.id === id);
   if (index === -1) return null;

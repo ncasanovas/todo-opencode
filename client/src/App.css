@@ -197,6 +197,37 @@
   background: var(--code-bg);
 }
 
+.todo-search {
+  width: 100%;
+  padding: 0.5rem 0.75rem;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: var(--code-bg);
+  color: var(--text-h);
+  font: inherit;
+  font-size: 0.9rem;
+  box-sizing: border-box;
+  margin-bottom: 0.75rem;
+}
+
+.todo-search:focus {
+  outline: none;
+  border-color: var(--accent);
+}
+
+.detail-title-input {
+  width: 100%;
+  padding: 0.4rem;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  background: var(--bg);
+  color: var(--text-h);
+  font: inherit;
+  font-size: 0.85rem;
+  font-weight: 600;
+  box-sizing: border-box;
+}
+
 .empty {
   text-align: center;
   color: var(--text);
